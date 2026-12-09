@@ -46,6 +46,8 @@ codex mcp add board --url https://lusiasunny.builder.openlabs.live/api/mcp --bea
 
 新开一个 Kimi Code 会话，输入 `/mcp` 应能看到 `board` 已连接。
 
+Kimi Code 自己也要有模型：用 `kimi login` 登录 Kimi 账号；或者在 `~/.kimi-code/config.toml` 里配一个 OpenAI 兼容的服务（`[providers.<名字>]` 写 `type = "openai"`、`base_url`、`api_key_env`，`[models.<别名>]` 写 `provider`、`model`、`max_context_size`，再设 `default_model`）。不交互运行用 `kimi -p "……"`。
+
 ## 工具
 
 | 工具 | 做什么 |
@@ -61,5 +63,5 @@ codex mcp add board --url https://lusiasunny.builder.openlabs.live/api/mcp --bea
 ## 隐私
 
 - 服务端每次调用记一条：时间、工具名、哪把钥匙（客户端名）、成功 / 失败 / 被拦、耗时、失败原因、参数摘要。参数摘要里，文件内容只记长度，长字符串截到 60 个字；不记钥匙、不记 VS Code 预览链接。只保留最近 5000 条。
-- 白板内容存在 Upstash Redis（Vercel Marketplace），对话框的消息经 Vercel AI Gateway 发给模型，不另外保存。
+- 白板内容存在 Upstash Redis（Vercel Marketplace）。对话框的消息（连同白板摘要）发给智谱开放平台的模型（open.bigmodel.cn 的 OpenAI 兼容接口），本服务不另外保存。用 Claude Code / Codex / Kimi Code 时，对话发给你自己配的那家模型服务，和本服务无关。
 - 本机闸门 `hooks/gate.sh` 只读这次要运行的命令文本，不联网、不写文件。
