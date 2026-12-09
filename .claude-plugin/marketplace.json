@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "board-mcp",
+  "description": "Excalidraw 白板 + 云端 VS Code 的 MCP 服务（AI Builder 第 2 课作业）",
+  "owner": {
+    "name": "Lusiasunny"
+  },
+  "plugins": [
+    {
+      "name": "board",
+      "description": "让 Claude Code 在白板上写字画图、在云端 VS Code 里写代码和跑代码",
+      "source": "./plugins/board",
+      "category": "productivity"
+    }
+  ]
+}

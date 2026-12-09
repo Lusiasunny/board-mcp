@@ -1,0 +1,17 @@
+{
+  "description": "code_run 之前在本机先看一眼命令：会删掉根目录、家目录或 ~/project，写坏磁盘，关机，拖死机器，关掉 VS Code 或终端的命令直接拦下，并告诉模型原因。只读命令文本，不联网、不改命令。",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__plugin_board_board__code_run",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/gate.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
