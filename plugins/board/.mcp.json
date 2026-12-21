@@ -1,9 +1,6 @@
 {
   "board": {
     "type": "http",
-    "url": "${user_config.url}",
-    "headers": {
-      "Authorization": "Bearer ${user_config.api_key}"
-    }
+    "url": "${user_config.url}"
   }
 }

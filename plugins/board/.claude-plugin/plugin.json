@@ -1,6 +1,6 @@
 {
   "name": "board",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Excalidraw 白板 + 云端 VS Code 的 MCP 服务：board_* 在白板上写字画图，code_* 在云端 VS Code 里写代码、跑代码",
   "author": {
     "name": "Lusiasunny"
@@ -14,13 +14,6 @@
       "description": "白板服务的 MCP 地址，一般不用改",
       "default": "https://lusiasunny.builder.openlabs.live/api/mcp",
       "required": true
-    },
-    "api_key": {
-      "type": "string",
-      "title": "MCP 钥匙",
-      "description": "白板主人发给你的钥匙（每人一把，可单独吊销）",
-      "required": true,
-      "sensitive": true
     }
   }
 }
